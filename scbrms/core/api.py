@@ -193,7 +193,7 @@ def do_register(request, data):
     User.objects.create_user(
         username=email, email=email, password=password, role=role, code=code,
         name=text(data, "name", "Full name"),
-        department=text(data, "department", "Department"), is_active=False,
+        department=text(data, "department", "Department"), is_active=True,
     )
     return {"ok": True}
 
