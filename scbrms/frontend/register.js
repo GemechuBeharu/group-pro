@@ -82,8 +82,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (r.status !== 200) { showMessage(r.body.error, "error"); return; }
 
         showMessage(
-            "Registration submitted successfully! Your account is awaiting approval. Login will be available after account activation.",
-            "success"
+            "Registration successful! You can now log in.",
         );
 
         registrationForm.reset();
