@@ -1,0 +1,349 @@
+
+/* =========================================
+   SCBRMS - PREMIUM UNIVERSITY DESIGN
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6d4aff;
+    --primary-dark: #5135d5;
+    --navy: #17152f;
+    --text: #292642;
+    --muted: #77748c;
+    --background: #f6f5fb;
+    --white: #ffffff;
+    --border: #e9e6f2;
+    --shadow: 0 12px 35px rgba(36, 22, 77, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 78px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 25px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.nav-link {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary {
+    display: inline-block;
+    background: linear-gradient(135deg, #7959ff, #5837db);
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 7px 18px rgba(109, 74, 255, 0.22);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(109, 74, 255, 0.3);
+}
+
+/* =========================================
+   HOMEPAGE HERO
+========================================= */
+
+.hero {
+    min-height: 570px;
+    padding: 100px 8%;
+    display: flex;
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(125, 91, 255, 0.25), transparent 35%),
+        linear-gradient(120deg, #17152f, #292052);
+    color: white;
+}
+
+.hero-content {
+    max-width: 720px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.hero p {
+    max-width: 620px;
+    color: #d5d0ec;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   GENERAL SECTIONS
+========================================= */
+
+section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--navy);
+    font-size: 34px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    max-width: 650px;
+    margin: 0 auto 40px;
+}
+
+/* =========================================
+   FEATURE AND RESOURCE CARDS
+========================================= */
+
+.features,
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.feature-card,
+.resource-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.feature-card:hover,
+.resource-card:hover {
+    transform: translateY(-7px);
+    border-color: #c7baff;
+}
+
+.feature-card h3,
+.resource-card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.feature-card p,
+.resource-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   LOGIN PAGE
+========================================= */
+
+.login-container {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background:
+        radial-gradient(circle at 10% 15%, rgba(109, 74, 255, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 85%, rgba(109, 74, 255, 0.10), transparent 30%),
+        #f6f5fb;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 45px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(36, 22, 77, 0.12);
+    animation: fadeIn 0.6s ease;
+}
+
+.login-card h1 {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.login-card label {
+    display: block;
+    margin: 19px 0 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #faf9fd;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.login-card input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(109, 74, 255, 0.10);
+}
+
+.login-card .btn-primary {
+    width: 100%;
+    margin-top: 28px;
+}
+
+.login-note {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 12px !important;
+    color: var(--muted);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 35px 8%;
+    text-align: center;
+}
+
+footer p {
+    color: #c9c4dd;
+    font-size: 13px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .section-title {
+        font-size: 27px;
+    }
+
+    .login-card {
+        padding: 30px 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 33px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .login-card h1 {
+        font-size: 26px;
+    }
+}

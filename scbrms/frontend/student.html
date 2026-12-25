@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | SCBRMS</title>
+    <link rel="stylesheet" href="css/student.css">
+</head>
+<body class="student-body">
+
+    <aside class="student-sidebar" id="studentSidebar">
+        <div class="student-brand">
+            <div class="brand-icon">SC</div>
+            <div>
+                <h2>SCBRMS</h2>
+                <small>Student Portal</small>
+            </div>
+        </div>
+
+        <nav class="student-nav">
+            <a href="#" class="student-nav-link active" data-page="dashboard">▦ Dashboard</a>
+            <a href="#" class="student-nav-link" data-page="classrooms">▤ Find Classrooms</a>
+            <a href="#" class="student-nav-link" data-page="bookings">▣ My Bookings</a>
+            <a href="#" class="student-nav-link" data-page="resources">▧ Resources</a>
+            <a href="#" class="student-nav-link" data-page="settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="login.html">↪ Logout</a>
+        </div>
+    </aside>
+
+    <main class="student-main">
+
+        <header class="student-header">
+            <button id="menuToggle" class="menu-toggle">☰</button>
+
+            <div>
+                <h2 id="studentPageTitle">Dashboard</h2>
+                <p>Smart Classroom Booking and Resource Management</p>
+            </div>
+
+            <div class="student-profile">
+                <div class="profile-avatar">ST</div>
+                <div>
+                    <strong>Student</strong>
+                    <small>Student Account</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="student-content">
+
+            <!-- DASHBOARD -->
+            <section class="student-page active" id="dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span>STUDENT PORTAL</span>
+                        <h1>Welcome Back!</h1>
+                        <p>Manage your classroom bookings and campus resources easily.</p>
+                        <button class="dashboard-action" data-target="classrooms">
+                            Find a Classroom →
+                        </button>
+                    </div>
+                    <div class="welcome-symbol">🏫</div>
+                </div>
+
+                <div class="student-stats">
+                    <div class="student-stat">
+                        <span>My Bookings</span>
+                        <h2 id="totalBookings">0</h2>
+                        <small>Total booking records</small>
+                    </div>
+
+                    <div class="student-stat">
+                        <span>Approved</span>
+                        <h2 id="approvedBookings">0</h2>
+                        <small>Approved requests</small>
+                    </div>
+
+                    <div class="student-stat">
+                        <span>Pending</span>
+                        <h2 id="pendingBookings">0</h2>
+                        <small>Awaiting approval</small>
+                    </div>
+
+                    <div class="student-stat">
+                        <span>Rejected</span>
+                        <h2 id="rejectedBookings">0</h2>
+                        <small>Rejected requests</small>
+                    </div>
+                </div>
+
+                <div class="student-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Bookings</h3>
+                            <p>Your latest classroom booking requests</p>
+                        </div>
+                        <button class="text-action" data-target="bookings">View All</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="student-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Classroom</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentBookings"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CLASSROOM SEARCH -->
+            <section class="student-page" id="classrooms">
+                <div class="student-section-heading">
+                    <h2>Find a Classroom</h2>
+                    <p>Search for classrooms that meet your requirements.</p>
+                </div>
+
+                <div class="student-panel">
+                    <form id="classroomSearch" class="search-grid">
+                        <div>
+                            <label for="roomType">Resource Type</label>
+                            <select id="roomType">
+                                <option value="">All Types</option>
+                                <option value="Classroom">Classroom</option>
+                                <option value="Laboratory">Laboratory</option>
+                                <option value="Lecture Hall">Lecture Hall</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="roomCapacity">Minimum Capacity</label>
+                            <input type="number" id="roomCapacity" min="1" placeholder="e.g. 30">
+                        </div>
+
+                        <div>
+                            <label for="roomBuilding">Building</label>
+                            <input type="text" id="roomBuilding" placeholder="Building name">
+                        </div>
+
+                        <button type="submit" class="search-button">Search</button>
+                    </form>
+                </div>
+
+                <div class="room-grid" id="roomResults"></div>
+            </section>
+
+            <!-- MY BOOKINGS -->
+            <section class="student-page" id="bookings">
+                <div class="student-section-heading">
+                    <h2>My Bookings</h2>
+                    <p>View and manage your booking requests.</p>
+                </div>
+
+                <div class="student-panel">
+                    <div class="table-responsive">
+                        <table class="student-table">
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Classroom</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allBookings"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RESOURCES -->
+            <section class="student-page" id="resources">
+                <div class="student-section-heading">
+                    <h2>Campus Resources</h2>
+                    <p>Explore available facilities and equipment.</p>
+                </div>
+
+                <div class="room-grid">
+                    <div class="room-card">
+                        <div class="room-icon">🏫</div>
+                        <h3>Classrooms</h3>
+                        <p>Find suitable classrooms for academic activities.</p>
+                    </div>
+
+                    <div class="room-card">
+                        <div class="room-icon">🔬</div>
+                        <h3>Laboratories</h3>
+                        <p>Access laboratory spaces for practical sessions.</p>
+                    </div>
+
+                    <div class="room-card">
+                        <div class="room-icon">🎤</div>
+                        <h3>Multimedia Equipment</h3>
+                        <p>Request projectors and other learning equipment.</p>
+                    </div>
+
+                    <div class="room-card">
+                        <div class="room-icon">🎓</div>
+                        <h3>Lecture Halls</h3>
+                        <p>Explore larger spaces for academic activities.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="student-page" id="settings">
+                <div class="student-section-heading">
+                    <h2>Account Settings</h2>
+                    <p>View your student account information.</p>
+                </div>
+
+                <div class="student-panel settings-panel">
+                    <div class="settings-avatar">ST</div>
+                    <h3>Student Account</h3>
+                    <p>Role: Student</p>
+                    <p>University: Adama Science and Technology University</p>
+                    <p>Contact an administrator to change account details.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="student-footer">
+            © 2026 SCBRMS | Adama Science and Technology University
+        </footer>
+
+    </main>
+
+    <!-- BOOKING MODAL -->
+    <div class="booking-modal" id="bookingModal">
+        <div class="booking-modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <h2>Request Classroom Booking</h2>
+            <p id="selectedRoomName">Selected classroom</p>
+
+            <form id="bookingForm">
+                <input type="hidden" id="selectedRoom">
+
+                <label for="bookingDate">Booking Date</label>
+                <input type="date" id="bookingDate" required>
+
+                <label for="startTime">Start Time</label>
+                <input type="time" id="startTime" required>
+
+                <label for="endTime">End Time</label>
+                <input type="time" id="endTime" required>
+
+                <label for="bookingPurpose">Purpose</label>
+                <textarea id="bookingPurpose" rows="3" placeholder="Explain the purpose of booking" required></textarea>
+
+                <button type="submit" class="search-button">Submit Booking Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

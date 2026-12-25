@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCBRMS | System Administrator</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>SCBRMS</h2>
+                <p>System Administrator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
+            <a href="#" class="nav-link" data-page="users">👥 User Management</a>
+            <a href="#" class="nav-link" data-page="classrooms">🏫 Classrooms</a>
+            <a href="#" class="nav-link" data-page="resources">🖥 Resources</a>
+            <a href="#" class="nav-link" data-page="rules">📋 Booking Rules</a>
+            <a href="#" class="nav-link" data-page="reports">📈 Reports</a>
+            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SCBRMS © 2026</p>
+            <p>Administration Panel</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Administrator Dashboard</h1>
+                <p>Manage users, campus facilities, and system settings.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">SA</div>
+                <div class="profile-info">
+                    <h4>System Administrator</h4>
+                    <p>Administrator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <h2>Welcome, System Administrator!</h2>
+                <p>Monitor and manage the Smart Campus Booking and Resource Management System.</p>
+                <button class="primary-button" id="manageUsersButton">
+                    Manage Users
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <h3 id="totalUsers">0</h3>
+                    <p>Total Users</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🎓</div>
+                    <h3 id="totalStudents">0</h3>
+                    <p>Students</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">👨‍🏫</div>
+                    <h3 id="totalInstructors">0</h3>
+                    <p>Instructors</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <h3 id="totalBookings">0</h3>
+                    <p>Total Bookings</p>
+                </div>
+            </div>
+
+            <div class="stats-grid secondary-stats">
+                <div class="stat-card">
+                    <h3 id="totalCoordinators">0</h3>
+                    <p>Facility Coordinators</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="totalRooms">0</h3>
+                    <p>Classrooms</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="totalResources">0</h3>
+                    <p>Resources</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="activeUsers">0</h3>
+                    <p>Active Accounts</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Recent User Accounts</h3>
+                    <a href="#" data-page="users">View All Users</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentUsers"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- USER MANAGEMENT -->
+        <section class="page" id="users">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>User Account Management</h3>
+                    <button class="primary-button" id="addUserButton">+ Add User</button>
+                </div>
+
+                <div class="toolbar">
+                    <input type="search" id="userSearch"
+                        placeholder="Search by name, email, or ID...">
+
+                    <select id="roleFilter">
+                        <option value="All">All Roles</option>
+                        <option value="Student">Student</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="Coordinator">Coordinator</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+
+                    <select id="userStatusFilter">
+                        <option value="All">All Statuses</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Full Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLASSROOM MANAGEMENT -->
+        <section class="page" id="classrooms">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Classroom Management</h3>
+                    <button class="primary-button" id="addRoomButton">+ Add Classroom</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room ID</th>
+                                <th>Name</th>
+                                <th>Building</th>
+                                <th>Capacity</th>
+                                <th>Equipment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roomsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RESOURCE MANAGEMENT -->
+        <section class="page" id="resources">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Campus Resource Management</h3>
+                    <button class="primary-button" id="addResourceButton">+ Add Resource</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Resource ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resourcesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BOOKING RULES -->
+        <section class="page" id="rules">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>System Booking Rules</h3>
+                </div>
+
+                <form id="rulesForm">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="maxDuration">Maximum Booking Duration (hours)</label>
+                            <input type="number" id="maxDuration" min="1" max="24" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="advanceDays">Maximum Advance Booking (days)</label>
+                            <input type="number" id="advanceDays" min="1" max="365" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="openingTime">Daily Opening Time</label>
+                            <input type="time" id="openingTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="closingTime">Daily Closing Time</label>
+                            <input type="time" id="closingTime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="approvalRequired">Booking Approval</label>
+                            <select id="approvalRequired">
+                                <option value="Yes">Coordinator Approval Required</option>
+                                <option value="No">No Approval Required</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recurringAllowed">Recurring Bookings</label>
+                            <select id="recurringAllowed">
+                                <option value="Yes">Allowed</option>
+                                <option value="No">Not Allowed</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="primary-button">Save Booking Rules</button>
+                </form>
+            </div>
+
+        </section>
+
+        <!-- REPORTS -->
+        <section class="page" id="reports">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>System Reports</h3>
+                    <button class="primary-button" id="exportUsersButton">Export Users CSV</button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="reportUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="reportRooms">0</h3>
+                        <p>Total Classrooms</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="reportResources">0</h3>
+                        <p>Total Resources</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="reportBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+
+                <h3 class="subheading">User Account Report</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Administrator Settings</h3>
+                </div>
+
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="adminName">Administrator Name</label>
+                        <input type="text" id="adminName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminEmail">Email Address</label>
+                        <input type="email" id="adminEmail" required>
+                    </div>
+
+                    <button type="submit" class="primary-button">Save Settings</button>
+                </form>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 SCBRMS - Adama Science and Technology University</p>
+        </footer>
+
+    </main>
+
+    <!-- USER MODAL -->
+    <div class="modal" id="userModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="userModalTitle">Add User</h2>
+                <button type="button" class="close-modal" data-close="userModal">×</button>
+            </div>
+
+            <form id="userForm">
+                <input type="hidden" id="editUserId">
+
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userEmail">Email Address</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="userRole">User Role</label>
+                    <select id="userRole" required>
+                        <option value="Student">Student</option>
+                        <option value="Instructor">Instructor</option>
+                        <option value="Coordinator">Facility Coordinator</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-button">Save User</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CLASSROOM MODAL -->
+    <div class="modal" id="roomModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Classroom</h2>
+                <button type="button" class="close-modal" data-close="roomModal">×</button>
+            </div>
+
+            <form id="roomForm">
+                <div class="form-group">
+                    <label for="roomId">Room ID</label>
+                    <input type="text" id="roomId" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomName">Room Name</label>
+                    <input type="text" id="roomName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomBuilding">Building</label>
+                    <input type="text" id="roomBuilding" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomCapacity">Capacity</label>
+                    <input type="number" id="roomCapacity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomEquipment">Equipment</label>
+                    <input type="text" id="roomEquipment">
+                </div>
+
+                <button type="submit" class="primary-button">Save Classroom</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- RESOURCE MODAL -->
+    <div class="modal" id="resourceModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Resource</h2>
+                <button type="button" class="close-modal" data-close="resourceModal">×</button>
+            </div>
+
+            <form id="resourceForm">
+                <div class="form-group">
+                    <label for="resourceName">Resource Name</label>
+                    <input type="text" id="resourceName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceCategory">Category</label>
+                    <input type="text" id="resourceCategory" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceQuantity">Quantity</label>
+                    <input type="number" id="resourceQuantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceLocation">Location</label>
+                    <input type="text" id="resourceLocation" required>
+                </div>
+
+                <button type="submit" class="primary-button">Save Resource</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

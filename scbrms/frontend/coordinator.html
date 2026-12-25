@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SCBRMS | Facility Coordinator</title>
+
+    <link rel="stylesheet" href="coordinator.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">S</div>
+            <div>
+                <h2>SCBRMS</h2>
+                <p>Facility Coordinator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="#" class="nav-link active" data-page="dashboard">📊 Dashboard</a>
+            <a href="#" class="nav-link" data-page="requests">📋 Booking Requests</a>
+            <a href="#" class="nav-link" data-page="classrooms">🏫 Classrooms</a>
+            <a href="#" class="nav-link" data-page="resources">🖥 Resources</a>
+            <a href="#" class="nav-link" data-page="maintenance">🔧 Maintenance</a>
+            <a href="#" class="nav-link" data-page="reports">📈 Reports</a>
+            <a href="#" class="nav-link" data-page="settings">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>SCBRMS © 2026</p>
+            <p>Facility Management</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <h1 id="pageTitle">Coordinator Dashboard</h1>
+                <p>Manage campus classrooms and booking activities.</p>
+            </div>
+
+            <div class="profile">
+                <div class="profile-avatar">FC</div>
+                <div class="profile-info">
+                    <h4>Facility Coordinator</h4>
+                    <p>Coordinator</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="dashboard">
+
+            <div class="welcome-banner">
+                <h2>Welcome, Facility Coordinator!</h2>
+                <p>Manage classroom reservations, resources, and campus facilities.</p>
+                <button class="primary-button" id="viewRequestsButton">
+                    Review Booking Requests
+                </button>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <h3 id="totalRequests">0</h3>
+                    <p>Total Booking Requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <h3 id="pendingRequests">0</h3>
+                    <p>Pending Requests</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <h3 id="approvedRequests">0</h3>
+                    <p>Approved Bookings</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">🏫</div>
+                    <h3 id="totalClassrooms">6</h3>
+                    <p>Available Classrooms</p>
+                </div>
+
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Recent Booking Requests</h3>
+                    <a href="#" data-page="requests">View All</a>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Requester</th>
+                                <th>Classroom</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentRequests">
+                            <tr>
+                                <td colspan="5">Loading requests...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- BOOKING REQUESTS PAGE -->
+        <section class="page" id="requests">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Booking Request Management</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="requestFilter">Filter Requests</label>
+                    <select id="requestFilter">
+                        <option value="All">All Requests</option>
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Requester</th>
+                                <th>Classroom</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Purpose</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CLASSROOM MANAGEMENT PAGE -->
+        <section class="page" id="classrooms">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Classroom Management</h3>
+                    <button class="primary-button" id="addClassroomButton">
+                        + Add Classroom
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Room ID</th>
+                                <th>Room Name</th>
+                                <th>Building</th>
+                                <th>Capacity</th>
+                                <th>Equipment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="classroomsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RESOURCE MANAGEMENT PAGE -->
+        <section class="page" id="resources">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Resource Management</h3>
+                    <button class="primary-button" id="addResourceButton">
+                        + Add Resource
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Resource ID</th>
+                                <th>Resource Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resourcesTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- MAINTENANCE PAGE -->
+        <section class="page" id="maintenance">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Maintenance Management</h3>
+                    <button class="primary-button" id="addMaintenanceButton">
+                        + Block Resource
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Resource</th>
+                                <th>Reason</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="maintenanceTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- REPORTS PAGE -->
+        <section class="page" id="reports">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Booking Reports</h3>
+                    <button class="primary-button" id="exportReportButton">
+                        Export CSV
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="reportTotal">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="reportApproved">0</h3>
+                        <p>Approved</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 id="reportRejected">0</h3>
+                        <p>Rejected</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Requester</th>
+                                <th>Classroom</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTable"></tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="settings">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Coordinator Settings</h3>
+                </div>
+
+                <div class="settings-card">
+                    <h3>Profile Information</h3>
+
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" value="Facility Coordinator">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" value="coordinator@astu.edu.et">
+                    </div>
+
+                    <button class="primary-button" id="saveSettingsButton">
+                        Save Changes
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 SCBRMS - Adama Science and Technology University</p>
+        </footer>
+
+    </main>
+
+    <!-- BOOKING DECISION MODAL -->
+    <div class="modal" id="decisionModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Booking Decision</h2>
+                <button id="closeDecisionModal">×</button>
+            </div>
+
+            <form id="decisionForm">
+                <input type="hidden" id="decisionBookingId">
+
+                <div class="form-group">
+                    <label for="decisionStatus">Decision</label>
+                    <select id="decisionStatus" required>
+                        <option value="Approved">Approve</option>
+                        <option value="Rejected">Reject</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="decisionReason">Reason (required for rejection)</label>
+                    <textarea id="decisionReason"
+                        placeholder="Enter reason for your decision"></textarea>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Submit Decision
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD CLASSROOM MODAL -->
+    <div class="modal" id="classroomModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Classroom</h2>
+                <button id="closeClassroomModal">×</button>
+            </div>
+
+            <form id="classroomForm">
+                <div class="form-group">
+                    <label for="roomId">Room ID</label>
+                    <input type="text" id="roomId" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomName">Room Name</label>
+                    <input type="text" id="roomName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomBuilding">Building</label>
+                    <input type="text" id="roomBuilding" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomCapacity">Capacity</label>
+                    <input type="number" id="roomCapacity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomEquipment">Equipment</label>
+                    <input type="text" id="roomEquipment">
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Classroom
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ADD RESOURCE MODAL -->
+    <div class="modal" id="resourceModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Add Resource</h2>
+                <button id="closeResourceModal">×</button>
+            </div>
+
+            <form id="resourceForm">
+                <div class="form-group">
+                    <label for="resourceName">Resource Name</label>
+                    <input type="text" id="resourceName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceCategory">Category</label>
+                    <input type="text" id="resourceCategory" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceQuantity">Quantity</label>
+                    <input type="number" id="resourceQuantity" min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="resourceLocation">Location</label>
+                    <input type="text" id="resourceLocation" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Resource
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAINTENANCE MODAL -->
+    <div class="modal" id="maintenanceModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>Block Resource</h2>
+                <button id="closeMaintenanceModal">×</button>
+            </div>
+
+            <form id="maintenanceForm">
+                <div class="form-group">
+                    <label for="maintenanceResource">Resource Name or ID</label>
+                    <input type="text" id="maintenanceResource" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="maintenanceReason">Reason</label>
+                    <textarea id="maintenanceReason" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="maintenanceStart">Start Date</label>
+                    <input type="date" id="maintenanceStart" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="maintenanceEnd">End Date</label>
+                    <input type="date" id="maintenanceEnd" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Save Maintenance
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="coordinator.js"></script>
+
+</body>
+</html>
