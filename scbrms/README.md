@@ -22,6 +22,8 @@ Django backend + the existing HTML/CSS/JS frontend (in `frontend/`), served from
 1. Push this folder to a GitHub repository (`render.yaml` must be at the repo root).
 2. In Render: New > Blueprint, then select the repository.
 3. Enter `ADMIN_EMAIL` and `ADMIN_PASSWORD` when asked, then apply.
+ADMIN EMAIL: gemechubeharu18@gmail.com
+ADMIN PASSWORD: geme6022
 4. Open the service URL and log in with those credentials.
 
 Free plan limits: the web service sleeps after 15 idle minutes (first request then takes
